@@ -201,6 +201,12 @@ commits or reflog entries, or files changing that you didn't touch.
   `node_modules`/`.venv`/`.env` need reinstalling or symlinking per worktree.
 - They do **not** isolate ports. Two dev servers still collide on the same port; that
   is a separate problem needing a separate port.
+- **Remove a worktree you created once its work has landed or been abandoned** —
+  `git worktree remove`, never `--force`, which would discard uncommitted work.
+  Each one carries its own reinstalled dependencies (~1.3G for tissue-core), and
+  nothing else ever comes back for them; abandoned worktrees are the largest
+  single source of my recurring disk-full cleanups. If you stop mid-work, leave
+  the worktree but say it's still there. Leave worktrees you didn't create alone.
 
 ## Commit Messages
 
