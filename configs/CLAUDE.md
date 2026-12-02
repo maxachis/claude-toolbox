@@ -343,7 +343,16 @@ When implementing new functionality or fixing bugs, follow red-green TDD:
 3. **Refactor**: Clean up the implementation while keeping tests green.
 
 - **Run the failing test before writing implementation**, to confirm it fails for the reason you think it does.
-- **No implementation for new behavior or a bug fix without a corresponding test.** Behavior-preserving edits — docs, config, renames, formatting — are outside this, as is a deliberate throwaway spike you intend to delete rather than land.
+- **No implementation for new behavior or a bug fix without a corresponding test.** Behavior-preserving edits — docs, config, renames, formatting, presentational markup — are outside this, as is a deliberate throwaway spike you intend to delete rather than land.
+- **Presentation isn't behavior.** Markup structure, headings, copy, spacing,
+  and styling are checked by looking (see *Look at Visual Changes* above), not
+  by a test that pins the markup. Such a test passes while the page looks
+  wrong, breaks on every redesign, and leaves a past layout preference standing
+  as if it were a requirement. Test rendered output only where it is a
+  contract: the right values are shown, a link goes where it should, something
+  downstream parses it. Removing an element earns a test only when its absence
+  is the requirement — data that must not appear — not when it's a layout
+  preference; record that kind of ruling as a comment at the render site.
 - **Keep the cycles small**, one behavior at a time.
 - **Each test states the requirement it protects** — what the system must do,
   and why when the reason isn't self-evident — so the test file reads as the
